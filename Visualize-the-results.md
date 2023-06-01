@@ -1,5 +1,5 @@
 
-# To visualize the results in tables and plots, follow the following steps.
+# To visualize the results in tables and plots, follow the following steps
 
 ## Individual result
 While a planner is exploring, data is continuously written to the **data**-folder  in the currently running planner's folder. 
