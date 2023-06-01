@@ -2,6 +2,8 @@
 
 This wiki consists of instructions on how to install and run the daeplanner.
 
-* [Installation]()
+* [Installation](https://github.com/LudvigWiden/daeplanner/wiki/Installation)
 * [Run experiments]()
 * [Visualize the results]()
+
+For further questions, please consult the developers by opening an issue.
