@@ -26,8 +26,7 @@ The planners can be executed in several ways, and require different commands.
 
 **IMPORTANT:** 
 
-* Each catkin workspace must be built before running the planner. Simply go into the `catkin_ws` folder and run `catkin build`. 
-* Inside every planner's folder, it is required to clone a [gazebo models folder](https://github.com/osrf/gazebo_models). Like this:
+* Inside every planner's folder, it is required to clone a [gazebo models folder](https://github.com/osrf/gazebo_models). This is to get the proper models for each world. Like this:
   * dynamicexploration/daep/gazebo_models
   * dynamicexploration/aep_dep/gazebo_models
   * dynamicexploration/dep/gazebo_models
@@ -48,16 +47,16 @@ The planners can be executed in several ways, and require different commands.
 - `cd ..`
 - `source .bashrc`
 
-2. To start the simulation environment, run the following in t1:
+3. To start the simulation environment, run the following in t1:
 
 - `./simulation.sh WORLD MODE OPTIONAL`
-- So for example `./simulation.sh cafe` to run the cafe world with the default spawn position.
+- So for example `./simulation.sh cafe` to run the cafe world with the default spawn position in a static environment.
 
-3. Wait until the following is outputted in t1
+4. Wait until the following is outputted in t1
 
-- _\[spawn_drone-6\] process has finished cleanly log file: /home/daep/.ros/log/996c3af2-fba5-11ed-b022-2ee609d202ab/spawn_drone-6_.log\*
+- _\[spawn_drone-6\] process has finished cleanly log file: /home/daep/.ros/log/996c3af2-fba5-11ed-b022-2ee609d202ab/spawn_drone-6_.log or similair.
 
-4. In t2, start the exploration
+5. In t2, start the exploration
 
 - `./exploration.sh [WORLD]_exploration.yaml`
 
@@ -68,15 +67,21 @@ The planners can be executed in several ways, and require different commands.
 - In t1, run `./dev_env.sh start aep_dep`
 - In t2, run `./dev_env.sh bash aep_dep`
 
-2. To start the simulation environment, run the following in t1:
+2. Build the catkin workspace, run the following in t1
+- `cd catkin_ws`
+- `catkin build` (Note: If it fails, try to re-run catkin build until it builds)
+- `cd ..`
+- `source .bashrc`
 
-- ./simulation.sh WORLD MODE OPTIONAL
+3. To start the simulation environment, run the following in t1:
 
-3. Wait until the following is outputted in t1
+- `./simulation.sh WORLD MODE OPTIONAL`
 
-- _\[spawn_drone-6\] process has finished cleanly log file: /home/daep/.ros/log/996c3af2-fba5-11ed-b022-2ee609d202ab/spawn_drone-6_.log\*
+4. Wait until the following is outputted in t1
 
-4. In t2, start the exploration
+- _\[spawn_drone-6\] process has finished cleanly log file: /home/daep/.ros/log/996c3af2-fba5-11ed-b022-2ee609d202ab/spawn_drone-6_.log or similair.
+
+5. In t2, start the exploration
 
 - `./exploration.sh [WORLD]_exploration.yaml`
 
@@ -90,7 +95,7 @@ The planners can be executed in several ways, and require different commands.
 
 2. To start the simulation environment, run the following in t1:
 
-- ./simulation.sh WORLD MODE OPTIONAL
+- `./simulation.sh WORLD MODE OPTIONAL`
 
 3. Start the ESDF server
 
@@ -98,7 +103,7 @@ The planners can be executed in several ways, and require different commands.
 
 4. Wait until the following is outputted in t1
 
-- _\[spawn_drone-6\] process has finished cleanly log file: /home/daep/.ros/log/996c3af2-fba5-11ed-b022-2ee609d202ab/spawn_drone-6_.log\*
+- _\[spawn_drone-6\] process has finished cleanly log file: /home/daep/.ros/log/996c3af2-fba5-11ed-b022-2ee609d202ab/spawn_drone-6_.log or similair.
 
 5. In t3, start the exploration
 
