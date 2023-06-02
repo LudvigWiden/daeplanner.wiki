@@ -50,7 +50,8 @@ The planners can be executed in several ways, and require different commands.
 
 2. To start the simulation environment, run the following in t1:
 
-- ./simulation.sh WORLD MODE OPTIONAL
+- `./simulation.sh WORLD MODE OPTIONAL`
+- So for example `./simulation.sh cafe` to run the cafe world with the default spawn position.
 
 3. Wait until the following is outputted in t1
 
