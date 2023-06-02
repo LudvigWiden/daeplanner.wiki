@@ -26,6 +26,8 @@ The planners can be executed in several ways, and require different commands.
 
 **IMPORTANT:** 
 
+* Before you can run the planners, you have to build the corresponding container, see [Installation](https://github.com/LudvigWiden/daeplanner/wiki/Installation).
+
 * Inside every planner's folder, it is required to clone a [gazebo models folder](https://github.com/osrf/gazebo_models). This is to get the proper models for each world. Like this:
   * dynamicexploration/daep/gazebo_models
   * dynamicexploration/aep_dep/gazebo_models
