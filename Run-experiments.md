@@ -25,17 +25,13 @@ The planners can be executed in several ways, and require different commands.
 - Example command `./simulation.sh cafe dynamic "(2,2,2)" false true`
 
 **IMPORTANT:** 
-Inside every planner's folder, it is required to clone a [gazebo models folder](https://github.com/osrf/gazebo_models).
-Each catkin workspace must be built with `catkin build` before running the planner.
 
-Like this:
-
-dynamicexploration
-
-* /daep/gazebo_models
-* /aep_dep/gazebo_models
-* /dep/gazebo_models
-* /nbvp/gazebo_models
+* Each catkin workspace must be built before running the planner. Simply go into the `catkin_ws` folder and run `catkin build`. 
+* Inside every planner's folder, it is required to clone a [gazebo models folder](https://github.com/osrf/gazebo_models). Like this:
+  * dynamicexploration/daep/gazebo_models
+  * dynamicexploration/aep_dep/gazebo_models
+  * dynamicexploration/dep/gazebo_models
+  * dynamicexploration/nbvp/gazebo_models
 
 ## Run a planner individually
 
