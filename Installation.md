@@ -14,4 +14,6 @@ Follow the following steps to be able to run the planners.
     - Add your own docker image (daeplanner/images/<your_docker_folder>)
   * So for example run `./dev_env.sh build daep` to build the daep container.
 - To start a docker environment, run `./dev_env.sh start IMAGE`
+ - So for example run `./dev_env.sh start daep` to start the daep container
+ - Note: The first time you do this you might get `bash: catkin_ws/devel/setup.bash: No such file or directory                                                                                                                                                                                                                    ` Don't worry, it will disappear after you have built the catkin workspace.
 - To open another terminal inside the same docker, run `./dev_env.sh bash IMAGE`
