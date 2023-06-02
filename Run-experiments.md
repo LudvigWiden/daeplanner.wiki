@@ -24,7 +24,9 @@ The planners can be executed in several ways, and require different commands.
   - true/false
 - Example command `./simulation.sh cafe dynamic "(2,2,2)" false true`
 
-**IMPORTANT:** Inside every planner's folder, it is required to clone a [gazebo models folder](https://github.com/osrf/gazebo_models).
+**IMPORTANT:** 
+Inside every planner's folder, it is required to clone a [gazebo models folder](https://github.com/osrf/gazebo_models).
+Each catkin workspace must be built with `catkin build` before running the planner.
 
 Like this:
 
