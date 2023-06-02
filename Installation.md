@@ -11,7 +11,7 @@ Follow the following steps to be able to run the planners.
     - aep_dep
     - dep
     - nbvp_dep
-    - Add your own docker image (/images/<your_docker_folder>)
+    - Add your own docker image (daeplanner/images/<your_docker_folder>)
   * So for example run `./dev_env.sh build daep` to build the daep container.
 - To start a docker environment, run `./dev_env.sh start IMAGE`
 - To open another terminal inside the same docker, run `./dev_env.sh bash IMAGE`
