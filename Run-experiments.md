@@ -42,6 +42,12 @@ The planners can be executed in several ways, and require different commands.
 - In t1, run `./dev_env.sh start daep`
 - In t2, run `./dev_env.sh bash daep`
 
+2. Build the catkin workspace, run the following in t1
+- `cd catkin_ws`
+- `catkin build` (Note: If it fails, try to re-run catkin build until it builds)
+- `cd ..`
+- `source .bashrc`
+
 2. To start the simulation environment, run the following in t1:
 
 - ./simulation.sh WORLD MODE OPTIONAL
