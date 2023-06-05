@@ -87,7 +87,7 @@ The planners can be executed in several ways, and require different commands.
 
 - `./exploration.sh [WORLD]_exploration.yaml`
 
-### DEP (NOT WORKING)
+### DEP
 
 1. Requires **three** terminal windows (We call them **t1**, **t2** and **t3**)
 
@@ -95,19 +95,70 @@ The planners can be executed in several ways, and require different commands.
 - In t2, run `./dev_env.sh bash dep`
 - In t3, run `./dev_env.sh bash dep`
 
-2. To start the simulation environment, run the following in t1:
+2. In t1, install [voxblox_ros](https://voxblox.readthedocs.io/en/latest/pages/Installation.html). Follow the steps below (Taken from the original DEP installation instructions but slightly modified):
+- `mkdir -p ~/tsdf_ws/src`
+- `cd ~/tsdf_ws`
+- `catkin init`
+- `catkin config --extend /opt/ros/melodic`
+- `catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release`
+- `catkin config --merge-devel`
+- `cd ~/tsdf_ws/src/`
+- `git clone https://github.com/ethz-asl/voxblox.git`
+- `wstool init . ./voxblox/voxblox_https.rosinstall`
+- `wstool update`
+- `cd ~/tsdf_ws/src/`
+- `catkin build voxblox_ros`
+
+3. In t1, then we need to add `esdf.launch` to `~/tsdf_ws/src/voxblox/voxblox_ros/launch`.
+- `cd ~/tsdf_ws/src/voxblox/voxblox_ros/launch`
+- `touch esdf.launch`
+- Copy the following into `esdf.launch`:
+
+```
+<launch>
+    <node name="esdf_node" pkg="voxblox_ros" type="esdf_server" output="screen" args="-alsologtostderr" clear_params="true">
+      <remap from="pointcloud" to="/camera/depth/points"/>
+      <remap from="esdf_node/esdf_map_out" to="esdf_map" />
+      <param name="tsdf_voxel_size" value="0.2" />
+      <param name="tsdf_voxels_per_side" value="16" />
+      <param name="publish_esdf_map" value="true" />
+      <param name="publish_pointclouds" value="true" />
+      <param name="use_tf_transforms" value="true" />
+      <param name="update_mesh_every_n_sec" value="1.0" />
+      <param name="clear_sphere_for_planning" value="true" />
+      <param name="world_frame" value="world" />
+      <param name="sensor_frame" value="camera_link"/>
+    </node>
+</launch>
+```
+ 
+4. In t1, we need to install [nlopt](https://github.com/stevengj/nlopt/tree/v2.7.1): Follow these steps:
+- `cd` (To return to the default directory)
+- `git clone --branch v2.7.1 https://github.com/stevengj/nlopt.git`
+- `mv nlopt nlopt-2.7.1` (Rename the folder to make the CMakeLists work properly)
+- `./fix_nlopt.sh`
+
+5. Finally, in t1, build the `catkin_ws`:
+- `cd ~/catkin_ws`
+- `rm -rf build devel`
+- `source ~/tsdf_ws/devel/setup.bash`
+- `cd ~/catkin_ws`
+- `catkin_make`
+- `source ~/catkin_ws/devel/setup.bash`
+
+6. To start the simulation environment, run the following in t1:
 
 - `./simulation.sh WORLD MODE OPTIONAL`
 
-3. Start the ESDF server
+7. Start the ESDF server by running the following in t2:
 
-- ./voxblox.sh
+- `./voxblox.sh`
 
-4. Wait until the following is outputted in t1
+8. Wait until the following is outputted in t1
 
 - _\[spawn_drone-6\] process has finished cleanly log file: /home/daep/.ros/log/996c3af2-fba5-11ed-b022-2ee609d202ab/spawn_drone-6_.log or similair.
 
-5. In t3, start the exploration
+9. In t3, start the exploration
 
 - `./exploration.sh [WORLD]_exploration.yaml`
 
