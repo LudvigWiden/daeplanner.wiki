@@ -162,7 +162,7 @@ The planners can be executed in several ways, and require different commands.
 
 - `./exploration.sh [WORLD]_exploration.yaml`
 
-### RH-NBVP (PLANNER CRASHING)
+### RH-NBVP
 
 1. Requires **two** terminal windows (We call them **t1** and **t2**)
 
