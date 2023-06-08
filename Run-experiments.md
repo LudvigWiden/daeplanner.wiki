@@ -197,4 +197,4 @@ Instead of opening docker containers at hand, this is done with a script. This o
 
 - `python3 run_experiment.py`
 
-This script will automatically build and start the required docker containers, and will also start the planners with the configurations defined in the _experiments.yaml_-file.
+This script will automatically build and start the required docker containers, and will also start the planners with the configurations defined in the _experiments.yaml_-file. To visualize the acquired data, see [Visualization](https://github.com/LudvigWiden/daeplanner/wiki/Visualize-the-results).
