@@ -95,7 +95,7 @@ The planners can be executed in several ways, and require different commands.
 - In t2, run `./dev_env.sh bash dep`
 - In t3, run `./dev_env.sh bash dep`
 
-2. In t1, install [voxblox_ros](https://voxblox.readthedocs.io/en/latest/pages/Installation.html). Follow the steps below (Taken from the original DEP installation instructions but slightly modified):
+2. In t1, install [voxblox_ros](https://voxblox.readthedocs.io/en/latest/pages/Installation.html). Follow the steps below (Taken from the original [DEP installation](https://github.com/Zhefan-Xu/DEP) instructions but slightly modified):
 - `mkdir -p ~/tsdf_ws/src`
 - `cd ~/tsdf_ws`
 - `catkin init`
