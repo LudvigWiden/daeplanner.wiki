@@ -2,7 +2,7 @@
 
 Follow the following steps to be able to run the planners.
 
-1. Install and setup your docker solution.
+1. Install and setup your [docker solution](https://docs.docker.com/engine/security/rootless/).
 2. The script "dev_env.sh" is used to manage docker. It is used in the following way: `./dev_env.sh COMMAND IMAGE EXTRA`
 
 - To build an image, run: `./dev_env.sh build IMAGE`
