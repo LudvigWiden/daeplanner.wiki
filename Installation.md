@@ -3,7 +3,7 @@
 Follow the following steps to be able to run the planners.
 
 1. Install and setup your [docker solution](https://docs.docker.com/engine/security/rootless/).
-2. If you haven't already, clone the repository `git clone git@github.com:LudvigWiden/daeplanner.git`
+2. If you haven't already, clone the repository `git clone git@github.com:LudvigWiden/daeplanner.git` and go to that folder in your terminal environment.
 2. The script "dev_env.sh" is used to manage docker. It is used in the following way: `./dev_env.sh COMMAND IMAGE EXTRA`
 
 - To build an image, run: `./dev_env.sh build IMAGE`
