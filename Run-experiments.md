@@ -32,7 +32,7 @@ The planners can be executed in several ways, and require different commands.
   * daeplanner/daep/gazebo_models
   * daeplanner/aep_dep/gazebo_models
   * daeplanner/dep/gazebo_models
-  * daeplanner/nbvp/gazebo_models
+  * daeplanner/nbvp_dep/gazebo_models
 
 ## Run a planner individually
 
