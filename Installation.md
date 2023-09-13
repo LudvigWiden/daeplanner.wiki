@@ -21,8 +21,8 @@ Follow the following steps to be able to run the planners.
   - So for example run `./dev_env.sh bash daep` to open another terminal inside the daep container.
 
 ## Troubleshooting
-Upon trying to start the docker container you might get the error **docker: Error response from daemon: exec: "nvidia-container-runtime-hook": executable file not found in $PATH.** or similair where it complains about the gpu.
+Upon trying to start the docker container you might get the error **docker: Error response from daemon: could not select device driver "" with capabilities: [[gpu]].** or similair where it complains about the gpu.
 In that case try the following:
-- On the host (meaning outside of the docker container) run `sudo apt-get update` and then `sudo apt-get install -y nvidia-container-toolkit-base` as described [here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
-- Open the `dev_env.sh` script and remove `--gpus all \` from the start command.
+- On the host (meaning outside of the docker container) install the nvidia-container-toolkit as described described [here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
+- Restart `docker systemctl restart docker`
 - Try to start the container again.
