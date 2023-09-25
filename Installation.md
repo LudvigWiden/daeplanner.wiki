@@ -26,5 +26,5 @@ Upon trying to start the docker container you might get the error
 or similair where it complains about the gpu.
 In that case try the following:
 - On the host (meaning outside of the docker container) install the nvidia-container-toolkit as described [here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
-- Restart `docker systemctl restart docker`
+- Restart docker using `docker systemctl restart docker`
 - Try to start the container again.
