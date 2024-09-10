@@ -28,12 +28,6 @@ The planners can be executed in several ways, and require different commands.
 
 * Before you can run the planners, you have to build the corresponding container, see [Installation](https://github.com/LudvigWiden/daeplanner/wiki/Installation).
 
-* Inside every planner's folder, it is required to clone a [gazebo models folder](https://github.com/osrf/gazebo_models). This is to get the proper models for each world. Like this:
-  * daeplanner/daep/gazebo_models
-  * daeplanner/aep_dep/gazebo_models
-  * daeplanner/dep/gazebo_models
-  * daeplanner/nbvp_dep/gazebo_models
-
 ## Run a planner individually
 
 ### DAEP
@@ -95,7 +89,7 @@ The planners can be executed in several ways, and require different commands.
 - In t2, run `./dev_env.sh bash dep`
 - In t3, run `./dev_env.sh bash dep`
 
-2. In t1, install [voxblox_ros](https://voxblox.readthedocs.io/en/latest/pages/Installation.html). Follow the steps below (Taken from the original [DEP installation](https://github.com/Zhefan-Xu/DEP) instructions but slightly modified):
+2. In t1, install [voxblox_ros](https://voxblox.readthedocs.io/en/latest/pages/Installation.html). Follow the steps below (Taken from the original DEP installation instructions but slightly modified):
 - `mkdir -p ~/tsdf_ws/src`
 - `cd ~/tsdf_ws`
 - `catkin init`
@@ -197,4 +191,4 @@ Instead of opening docker containers at hand, this is done with a script. This o
 
 - `python3 run_experiment.py`
 
-This script will automatically build and start the required docker containers, and will also start the planners with the configurations defined in the _experiments.yaml_-file. To visualize the acquired data, see [Visualization](https://github.com/LudvigWiden/daeplanner/wiki/Visualize-the-results).
+This script will automatically build and start the required docker containers, and will also start the planners with the configurations defined in the _experiments.yaml_-file.
